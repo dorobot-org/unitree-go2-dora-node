@@ -1,0 +1,39 @@
+# Pure standalone Dora dataflow for unitree-go2-dora-node (zero ARP required).
+#
+# Usage (offline fakes):
+#   UNITREE_GO2_DISABLE_DDS=1 dora run examples/dataflow-standalone.yml
+#
+# Usage (MuJoCo 12-DOF sim):
+#   UNITREE_GO2_MUJOCO_SIM=1 GO2_MUJOCO_SCENE=/tmp/unitree_mujoco/unitree_robots/go2/scene.xml \
+#     dora run examples/dataflow-standalone.yml
+
+nodes:
+  - id: unitree_go2
+    path: python3
+    args: -m unitree_go2_node
+    env:
+      ROBOT_ID: unitree-go2-001
+      HEARTBEAT_TIMEOUT_MS: "1000"
+      STATE_DOWNSAMPLE_HZ: "10"
+      LOG_LEVEL: INFO
+    inputs:
+      cmd_request: cmd_driver/cmd_request
+    outputs:
+      - cmd_response
+      - capabilities
+      - state
+      - safety_event
+
+  - id: cmd_driver
+    path: cmd_driver.py
+    env:
+      ROBOT_ID: unitree-go2-001
+    outputs:
+      - cmd_request
+
+  - id: printer
+    path: printer.py
+    inputs:
+      cmd_response: unitree_go2/cmd_response
+      capabilities: unitree_go2/capabilities
+      safety_event: unitree_go2/safety_event

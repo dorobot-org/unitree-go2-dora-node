@@ -1,0 +1,24 @@
+{
+  "vendor_profiles": ["go2-mujoco.profile.json"],
+  "principals": [
+    {
+      "subject": "operator",
+      "token_env": "GO2_MCP_TOKEN"
+    }
+  ],
+  "grants": [
+    {
+      "principal": "operator",
+      "robot_glob": "unitree-go2-*",
+      "verb_allow": ["robot.*", "vendor.unitree.go2.*"]
+    }
+  ],
+  "mcp": {
+    "transport": "http",
+    "host": "127.0.0.1",
+    "port": 8777,
+    "mount_path": "/mcp",
+    "allow_rearm": true,
+    "keepalive_idle_s": null
+  }
+}

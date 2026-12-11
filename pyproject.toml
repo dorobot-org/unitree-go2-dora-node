@@ -1,0 +1,30 @@
+[project]
+name = "unitree-go2-dora-node"
+version = "0.1.0"
+description = "Unitree Go2 quadruped vendor adapter — dora-rs node conforming to SPEC-VENDOR-NODE-V1"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "dora-rs>=1.0.1,<1.2",
+    "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+sim = [
+    "mujoco>=3.0",
+]
+
+[project.scripts]
+unitree-go2-dora-node = "unitree_go2_node.__main__:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["unitree_go2_node*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

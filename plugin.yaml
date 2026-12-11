@@ -1,0 +1,19 @@
+id: unitree-go2
+version: 0.1.0
+class_path: unitree_go2_node.node:UnitreeGo2Node
+spec_version: "1.1.0"
+vendor: unitree
+model: go2
+inputs:
+  - cmd_request
+outputs:
+  - cmd_response
+  - capabilities
+  - state
+  - safety_event
+config:
+  heartbeat_timeout_ms: 500
+  dds_domain_id: 0
+  dds_network_interface: ""
+  state_downsample_hz: 50
+restart_policy: on-failure
