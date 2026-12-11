@@ -18,6 +18,7 @@ from unitree_go2_node._offline_sdk import FakeLowCmd
 
 
 def _scene_path_or_skip() -> Path:
+    pytest.importorskip("mujoco")
     raw = os.environ.get("GO2_MUJOCO_SCENE", "").strip()
     if not raw:
         pytest.skip("GO2_MUJOCO_SCENE not set — skipping live MuJoCo Go2 physics test")
@@ -39,10 +40,9 @@ def test_missing_scene_path_fails_fast(tmp_path: Path) -> None:
 
 def test_loads_official_go2_12dof_and_maps_actuator_order_fr_fl_rr_rl() -> None:
     """Review Focus #1: XML joint order is FL/FR/RL/RR while actuators & SDK2 are FR/FL/RR/RL."""
+    scene = _scene_path_or_skip()
     import mujoco
     from unitree_go2_node.client.mujoco_sim import MujocoGo2Sim
-
-    scene = _scene_path_or_skip()
     sim = MujocoGo2Sim(scene, viewer=False, realtime=False)
     try:
         assert sim.model.nu == GO2_NUM_MOTOR == 12
